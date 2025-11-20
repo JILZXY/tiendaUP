@@ -50,4 +50,7 @@ public class PublicacionService {
         }
         return repositoryPublicacion.getPublicationsByCategory(categoria);
     }
+    public Publicacion getPublicationById(int id) throws SQLException{
+        return repositoryPublicacion.getPublicationById(id);
+    }
 }
