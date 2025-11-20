@@ -79,6 +79,25 @@ public class RepositoryQuejaVenta {
         }
     }
 
+    public void update(QuejaVenta queja) throws SQLException {
+        String sql = "UPDATE QUEJA_VENTA SET descripcionQueja = ?, estadoQueja = ?, tipoProblema = ? WHERE id = ?";
+
+        try (Connection conn = ConfigDB.getDataSource().getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, queja.getDescripcionQueja());
+            stmt.setString(2, queja.getEstadoQueja());
+            stmt.setString(3, queja.getTipoProblema());
+            stmt.setInt(4, queja.getId());
+
+            int filasAfectadas = stmt.executeUpdate();
+
+            if (filasAfectadas == 0) {
+                throw new SQLException("No se pudo actualizar la queja de venta con ID: " + queja.getId());
+            }
+        }
+    }
+
     private QuejaVenta mapQuejaVenta(ResultSet rs) throws SQLException {
 
         int id = rs.getInt("id");

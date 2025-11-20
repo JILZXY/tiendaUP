@@ -62,4 +62,6 @@ public class Venta {
     public void setPrecioTotal(float precioTotal) {
         this.precioTotal = precioTotal;
     }
+
+
 }
