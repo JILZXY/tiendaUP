@@ -88,13 +88,10 @@ public class RepositoryPublicacion {
     public List<Publicacion> getPublicationsByCategory(String categoria) throws SQLException {
         List<Publicacion> publicaciones = new ArrayList<>();
         String sql = "SELECT * FROM PUBLICACION WHERE categoria_producto = ?";
-
         try (Connection conn = ConfigDB.getDataSource().getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-
             stmt.setString(1, categoria); // pasamos la categoría como parámetro
             ResultSet rs = stmt.executeQuery();
-
             while (rs.next()) {
                 int id_publicacion = rs.getInt("id_publicacion");
                 String titulo_publicacion = rs.getString("titulo_publicacion");
@@ -109,15 +106,9 @@ public class RepositoryPublicacion {
                 String categoria_producto = rs.getString("categoria_producto");
                 int existencia_producto = rs.getInt("existencia_producto");
 
-                Publicacion publicacion = new Publicacion(
-                        id_publicacion, titulo_publicacion, descripcion_publicacion, foto_publicacion,
-                        fechaPublicacion, fechaExpiracion, estado_publicacion, calificacion,
-                        id_vendedor, precio_producto, categoria_producto, existencia_producto
-                );
-
+                Publicacion publicacion = new Publicacion(id_publicacion, titulo_publicacion, descripcion_publicacion, foto_publicacion, fechaPublicacion, fechaExpiracion, estado_publicacion, calificacion, id_vendedor, precio_producto, categoria_producto, existencia_producto);
                 publicaciones.add(publicacion);
             }
-
             return publicaciones;
         }
     }
