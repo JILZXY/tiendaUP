@@ -3,22 +3,31 @@ package org.example.models;
 import java.util.Date;
 
 public class Usuario {
+    private int id;
     private String  nombre;
     private String correo;
     private String contrasenia;
-    private Date fecha_registro;
+    private Date fechaRegistro;
     private String rol;
 
     public  Usuario(){
 
     }
 
-    public Usuario(String nombre, String correo, String contrasenia, String rol, Date fecha_registro) {
+    public Usuario(int id, String nombre, String correo, String contrasenia, String rol, Date fechaRegistro) {
+        this.id = id;
         this.nombre = nombre;
         this.correo = correo;
         this.contrasenia = contrasenia;
         this.rol = rol;
-        this.fecha_registro = fecha_registro;
+        this.fechaRegistro = fechaRegistro;
+    }
+
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getRol() {
@@ -53,11 +62,11 @@ public class Usuario {
         this.contrasenia = contrasenia;
     }
 
-    public Date getFecha_registro() {
-        return fecha_registro;
+    public Date getfechaRegistro() {
+        return fechaRegistro;
     }
 
-    public void setFecha_registro(Date fecha_registro) {
-        this.fecha_registro = fecha_registro;
+    public void setfechaRegistro(Date fechaRegistro) {
+        this.fechaRegistro = fechaRegistro;
     }
 }
