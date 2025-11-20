@@ -85,7 +85,7 @@ public class RepositoryPublicacion {
         }
     }
     //mostrar por categoria
-    public List<Publicacion> getPublicationsByCategory(String categoria) throws SQLException {
+    public List<Publicacion> getPublicationsByCategory(String categoria) throws SQLException{
         List<Publicacion> publicaciones = new ArrayList<>();
         String sql = "SELECT * FROM PUBLICACION WHERE categoria_producto = ?";
         try (Connection conn = ConfigDB.getDataSource().getConnection();
