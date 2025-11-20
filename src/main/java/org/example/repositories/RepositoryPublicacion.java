@@ -112,4 +112,38 @@ public class RepositoryPublicacion {
             return publicaciones;
         }
     }
+    public Publicacion getPublicationById(int idPublicacion) throws SQLException {
+        String sql = "SELECT * FROM PUBLICACION WHERE id_publicacion = ?";
+
+        try (Connection conn = ConfigDB.getDataSource().getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, idPublicacion); // Pasamos el id como parámetro
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) { // Si encontramos la fila
+                int id_publicacion = rs.getInt("id_publicacion");
+                String titulo_publicacion = rs.getString("titulo_publicacion");
+                String descripcion_publicacion = rs.getString("descripcion_publicacion");
+                String foto_publicacion = rs.getString("foto_publicacion");
+                LocalDateTime fechaPublicacion = rs.getTimestamp("fecha_publicacion").toLocalDateTime();
+                LocalDateTime fechaExpiracion = rs.getTimestamp("fecha_expiracion").toLocalDateTime();
+                String estado_publicacion = rs.getString("estado_publicacion");
+                int calificacion = rs.getInt("calificacion");
+                int id_vendedor = rs.getInt("id_vendedor");
+                float precio_producto = rs.getFloat("precio_producto");
+                String categoria_producto = rs.getString("categoria_producto");
+                int existencia_producto = rs.getInt("existencia_producto");
+
+                // Creamos y retornamos el objeto Publicacion
+                return new Publicacion(id_publicacion, titulo_publicacion, descripcion_publicacion,
+                        foto_publicacion, fechaPublicacion, fechaExpiracion,
+                        estado_publicacion, calificacion, id_vendedor,
+                        precio_producto, categoria_producto, existencia_producto);
+            } else {
+                return null; // No se encontró la publicación
+            }
+        }
+    }
+
 }
