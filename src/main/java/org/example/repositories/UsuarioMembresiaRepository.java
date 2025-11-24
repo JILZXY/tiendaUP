@@ -1,6 +1,7 @@
 package org.example.repositories;
 
 import org.example.config.ConfigDB;
+import org.example.models.Usuario;
 import org.example.models.UsuarioMembresia;
 
 import java.sql.*;
@@ -9,6 +10,9 @@ import java.util.List;
 import java.util.Optional;
 
 public class UsuarioMembresiaRepository {
+
+    private UsuarioRepository usuarioRepository = new UsuarioRepository();
+
 
     public UsuarioMembresia save(UsuarioMembresia um) throws SQLException {
         String sql = "INSERT INTO USUARIO_MEMBRESIA (id_usuario, id_membresia_tipo, fecha_inicio, fecha_expiracion, activa) VALUES (?, ?, ?, ?, ?)";

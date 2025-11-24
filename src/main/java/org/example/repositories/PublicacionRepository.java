@@ -166,6 +166,34 @@ public class PublicacionRepository {
         return 0;
     }
 
+    // Obtener publicaciones ordenadas por precio ASC
+    public List<Publicacion> findAllOrderByPrecioAsc() throws SQLException {
+        String sql = "SELECT * FROM PUBLICACION ORDER BY precio_producto ASC";
+        try (Connection conn = ConfigDB.getDataSource().getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            List<Publicacion> publicaciones = new ArrayList<>();
+            while (rs.next()) {
+                publicaciones.add(mapRowToPublicacion(rs));
+            }
+            return publicaciones;
+        }
+    }
+
+    // Obtener publicaciones ordenadas por precio DESC
+    public List<Publicacion> findAllOrderByPrecioDesc() throws SQLException {
+        String sql = "SELECT * FROM PUBLICACION ORDER BY precio_producto DESC";
+        try (Connection conn = ConfigDB.getDataSource().getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            List<Publicacion> publicaciones = new ArrayList<>();
+            while (rs.next()) {
+                publicaciones.add(mapRowToPublicacion(rs));
+            }
+            return publicaciones;
+        }
+    }
+
     private Publicacion mapRowToPublicacion(ResultSet rs) throws SQLException {
         Timestamp fechaPub = rs.getTimestamp("fecha_publicacion");
         Timestamp fechaExp = rs.getTimestamp("fecha_expiracion");

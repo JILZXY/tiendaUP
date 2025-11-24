@@ -23,6 +23,25 @@ public class PublicacionController {
         }
     }
 
+    public void getPublicacionesOrderByPrecioAsc(Context ctx) {
+        try {
+            ctx.json(publicacionService.getPublicacionesOrderByPrecioAsc());
+            ctx.status(200);
+        } catch (Exception e) {
+            ctx.status(404).result(e.getMessage());
+        }
+    }
+
+    public void getPublicacionesOrderByPrecioDesc(Context ctx) {
+        try {
+            ctx.json(publicacionService.getPublicacionesOrderByPrecioDesc());
+            ctx.status(200);
+        } catch (Exception e) {
+            ctx.status(404).result(e.getMessage());
+        }
+    }
+
+
     public void getAllPublicaciones(Context ctx) throws SQLException {
         ctx.json(publicacionService.getAllPublicaciones());
     }

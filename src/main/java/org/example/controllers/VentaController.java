@@ -29,6 +29,16 @@ public class VentaController {
         }
     }
 
+    public void getPublicacionesMasVendidas(Context ctx) {
+        try {
+            ctx.json(ventaService.getPublicacionesMasVendidas());
+            ctx.status(200);
+        } catch (Exception e) {
+            ctx.status(404).result(e.getMessage());
+        }
+    }
+
+
     public void updateVenta(Context ctx) {
         try {
             int id = ctx.pathParamAsClass("id", Integer.class).get();

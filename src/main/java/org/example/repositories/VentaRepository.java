@@ -85,6 +85,25 @@ public class VentaRepository {
         return ventas;
     }
 
+        // Obtener publicaciones ordenadas por total de ventas (cantidad * precio)
+    public List<Integer> findPublicacionesMasVendidas() throws SQLException {
+        String sql = """
+            SELECT v.id_publicacion, SUM(v.cantidad_vendida) AS total_vendido
+            FROM VENTA v
+            GROUP BY v.id_publicacion
+            ORDER BY total_vendido DESC
+        """;
+        try (Connection conn = ConfigDB.getDataSource().getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            List<Integer> publicaciones = new ArrayList<>();
+            while (rs.next()) {
+                publicaciones.add(rs.getInt("id_publicacion"));
+            }
+            return publicaciones;
+        }
+    }
+
     private Venta mapRowToVenta(ResultSet rs) throws SQLException {
         return new Venta(
                 rs.getInt("id"),

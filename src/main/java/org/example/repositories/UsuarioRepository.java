@@ -100,6 +100,44 @@ public class UsuarioRepository {
         return usuarios;
     }
 
+    public List<Usuario> findUsuariosConMembresiaPremium() throws SQLException {
+        String sql = """
+            SELECT u.* 
+            FROM USUARIO u
+            INNER JOIN USUARIO_MEMBRESIA um ON u.id_usuario = um.id_usuario
+            INNER JOIN MEMBRESIA_TIPO mt ON um.id_membresia_tipo = mt.id_membresia_tipo
+            WHERE mt.precio = 5.00 AND um.activa = TRUE
+        """;
+        try (Connection conn = ConfigDB.getDataSource().getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            List<Usuario> usuarios = new ArrayList<>();
+            while (rs.next()) {
+                usuarios.add(mapRowToUsuario(rs));
+            }
+            return usuarios;
+        }
+    }
+
+    public List<Usuario> findUsuariosConMembresiaSemiPremium() throws SQLException {
+        String sql = """
+            SELECT u.* 
+            FROM USUARIO u
+            INNER JOIN USUARIO_MEMBRESIA um ON u.id_usuario = um.id_usuario
+            INNER JOIN MEMBRESIA_TIPO mt ON um.id_membresia_tipo = mt.id_membresia_tipo
+            WHERE mt.precio = 3.00 AND um.activa = TRUE
+        """;
+        try (Connection conn = ConfigDB.getDataSource().getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery()) {
+            List<Usuario> usuarios = new ArrayList<>();
+            while (rs.next()) {
+                usuarios.add(mapRowToUsuario(rs));
+            }
+            return usuarios;
+        }
+    }
+
     private Usuario mapRowToUsuario(ResultSet rs) throws SQLException {
         Timestamp actualizadoEnTimestamp = rs.getTimestamp("actualizado_en");
         return new Usuario(

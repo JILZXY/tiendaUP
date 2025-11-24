@@ -27,6 +27,25 @@ public class UsuarioController {
         }
     }
 
+    public void getUsuariosConMembresiaPremium(Context ctx) {
+        try {
+            ctx.json(usuarioService.getUsuariosConMembresiaPremium());
+            ctx.status(200);
+        } catch (Exception e) {
+            ctx.status(404).result(e.getMessage());
+        }
+    }
+
+    public void getUsuariosConMembresiaSemiPremium(Context ctx) {
+        try {
+            ctx.json(usuarioService.getUsuariosConMembresiaSemiPremium());
+            ctx.status(200);
+        } catch (Exception e) {
+            ctx.status(404).result(e.getMessage());
+        }
+    }
+
+
     public void updateUsuario(Context ctx) {
         try {
             int id = Integer.parseInt(ctx.pathParam("id"));

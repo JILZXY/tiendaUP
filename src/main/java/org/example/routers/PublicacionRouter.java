@@ -20,5 +20,8 @@ public class PublicacionRouter {
         app.get(basePath + "/categoria/{id_categoria}", publicacionController::getPublicacionesByCategoria);
         app.get(basePath + "/buscar", publicacionController::getPublicacionesByTitulo);
         app.get(basePath + "/premium", publicacionController::getPremiumPublications);
+        app.get(basePath + "/precio-asc", publicacionController::getPublicacionesOrderByPrecioAsc);
+        app.get(basePath + "/precio-desc", publicacionController::getPublicacionesOrderByPrecioDesc);
+
     }
 }

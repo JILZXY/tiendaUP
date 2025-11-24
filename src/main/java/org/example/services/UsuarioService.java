@@ -33,6 +33,23 @@ public class UsuarioService {
         }
     }
 
+    public List<Usuario> getUsuariosConMembresiaPremium() throws Exception {
+        List<Usuario> usuarios = usuarioRepository.findUsuariosConMembresiaPremium();
+        if (usuarios.isEmpty()) {
+            throw new Exception("No se encontraron usuarios con membresía premium");
+        }
+        return usuarios;
+    }
+
+    public List<Usuario> getUsuariosConMembresiaSemiPremium() throws Exception {
+        List<Usuario> usuarios = usuarioRepository.findUsuariosConMembresiaSemiPremium();
+        if (usuarios.isEmpty()) {
+            throw new Exception("No se encontraron usuarios con membresía semipremium");
+        }
+        return usuarios;
+    }
+
+
     public Usuario save(Usuario usuario, String plainPassword) throws Exception {
         if (plainPassword == null || plainPassword.length() < 8) {
             throw new IllegalArgumentException("La contraseña debe tener al menos 8 caracteres.");

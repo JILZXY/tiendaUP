@@ -31,6 +31,15 @@ public class VentaService {
         }
     }
 
+     public List<Integer> getPublicacionesMasVendidas() throws Exception {
+        List<Integer> publicaciones = ventaRepository.findPublicacionesMasVendidas();
+        if (publicaciones.isEmpty()) {
+            throw new Exception("No se encontraron publicaciones con ventas registradas");
+        }
+        return publicaciones;
+    }
+
+
     public Venta save(Venta venta) throws Exception {
         validateVenta(venta);
 

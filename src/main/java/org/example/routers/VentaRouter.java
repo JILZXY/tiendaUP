@@ -17,5 +17,6 @@ public class VentaRouter {
         app.get(basePath + "/{id}", ventaController::getVentaById);
         app.put(basePath + "/{id}", ventaController::updateVenta);
         app.delete(basePath + "/{id}", ventaController::deleteVenta);
+        app.get(basePath + "/publicaciones-mas-vendidas", ventaController::getPublicacionesMasVendidas);
     }
 }

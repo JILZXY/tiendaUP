@@ -17,5 +17,7 @@ public class UsuarioRouter {
         app.delete("/usuario/{id}", usuarioController::deleteUsuario);
         app.get("/usuario/{id}", usuarioController::getUsuarioById);
         app.get("/usuario", usuarioController::getAllUsuarios);
+        app.get("/usuario/premium", usuarioController::getUsuariosConMembresiaPremium);
+        app.get("/usuario/semi-premium", usuarioController::getUsuariosConMembresiaSemiPremium);
     }
 }

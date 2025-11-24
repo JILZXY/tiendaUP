@@ -16,6 +16,23 @@ public class PublicacionService {
         this.publicacionRepository = publicacionRepository;
     }
 
+    public List<Publicacion> getPublicacionesOrderByPrecioAsc() throws Exception {
+        List<Publicacion> publicaciones = publicacionRepository.findAllOrderByPrecioAsc();
+        if (publicaciones.isEmpty()) {
+            throw new Exception("No se encontraron publicaciones ordenadas por precio ascendente");
+        }
+        return publicaciones;
+    }
+
+    public List<Publicacion> getPublicacionesOrderByPrecioDesc() throws Exception {
+        List<Publicacion> publicaciones = publicacionRepository.findAllOrderByPrecioDesc();
+        if (publicaciones.isEmpty()) {
+            throw new Exception("No se encontraron publicaciones ordenadas por precio descendente");
+        }
+        return publicaciones;
+    }
+
+
     public Publicacion savePublicacion(Publicacion publicacion) throws SQLException {
 
         return publicacionRepository.save(publicacion);
