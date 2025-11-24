@@ -7,11 +7,9 @@ public class Calificacion {
     private int calificacion;
     private String experiencia;
 
-    // Constructor vacío
     public Calificacion() {
     }
 
-    // Constructor completo
     public Calificacion(int id_calificacion, int id_usuario_califica, int id_publicacion, int calificacion, String experiencia) {
         this.id_calificacion = id_calificacion;
         this.id_usuario_califica = id_usuario_califica;
@@ -20,7 +18,6 @@ public class Calificacion {
         this.experiencia = experiencia;
     }
 
-    // Getters y Setters
     public int getId_calificacion() {
         return id_calificacion;
     }

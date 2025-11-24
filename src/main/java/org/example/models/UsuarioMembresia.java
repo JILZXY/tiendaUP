@@ -10,11 +10,9 @@ public class UsuarioMembresia {
     private LocalDateTime fecha_expiracion;
     private boolean activa;
 
-    // Constructor vacío
     public UsuarioMembresia() {
     }
 
-    // Constructor completo
     public UsuarioMembresia(int id_usuario_membresia, int id_usuario, int id_membresia_tipo, LocalDateTime fecha_inicio, LocalDateTime fecha_expiracion, boolean activa) {
         this.id_usuario_membresia = id_usuario_membresia;
         this.id_usuario = id_usuario;
@@ -24,7 +22,6 @@ public class UsuarioMembresia {
         this.activa = activa;
     }
 
-    // Getters y Setters
     public int getId_usuario_membresia() {
         return id_usuario_membresia;
     }

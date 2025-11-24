@@ -43,15 +43,12 @@ public class VentaService {
     public Venta save(Venta venta) throws Exception {
         validateVenta(venta);
 
-        // Buscar la publicación para obtener el precio
         Publicacion publicacion = publicacionRepository.findById(venta.getId_publicacion())
                 .orElseThrow(() -> new IllegalArgumentException("La publicación con ID " + venta.getId_publicacion() + " no existe."));
 
-        // Calcular el precio total
         float precioTotal = publicacion.getPrecio_producto() * venta.getCantidad_vendida();
         venta.setPrecio_total(precioTotal);
 
-        // Establecer la fecha de venta si no está presente
         if (venta.getFecha_venta() == null) {
             venta.setFecha_venta(LocalDateTime.now());
         }

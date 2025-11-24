@@ -90,7 +90,7 @@ public class AppModule {
 
     public static VentaRouter initVenta() {
         VentaRepository ventaRepository = new VentaRepository();
-        PublicacionRepository publicacionRepository = new PublicacionRepository(); // Reutilizamos
+        PublicacionRepository publicacionRepository = new PublicacionRepository(); 
         VentaService ventaService = new VentaService(ventaRepository, publicacionRepository);
         VentaController ventaController = new VentaController(ventaService);
         return new VentaRouter(ventaController);
@@ -98,7 +98,7 @@ public class AppModule {
 
     public static CalificacionRouter initCalificacion() {
         CalificacionRepository calificacionRepository = new CalificacionRepository();
-        PublicacionRepository publicacionRepository = new PublicacionRepository(); // Reutilizamos
+        PublicacionRepository publicacionRepository = new PublicacionRepository(); 
         CalificacionService calificacionService = new CalificacionService(calificacionRepository, publicacionRepository);
         CalificacionController calificacionController = new CalificacionController(calificacionService);
         return new CalificacionRouter(calificacionController);
@@ -120,7 +120,7 @@ public class AppModule {
 
     public static UsuarioBaneadoRouter initUsuarioBaneado() {
         UsuarioBaneadoRepository ubRepository = new UsuarioBaneadoRepository();
-        UsuarioRepository usuarioRepository = new UsuarioRepository(); // Reutilizamos
+        UsuarioRepository usuarioRepository = new UsuarioRepository(); 
         UsuarioBaneadoService ubService = new UsuarioBaneadoService(ubRepository, usuarioRepository);
         UsuarioBaneadoController ubController = new UsuarioBaneadoController(ubService);
         return new UsuarioBaneadoRouter(ubController);
@@ -135,8 +135,8 @@ public class AppModule {
 
     public static QuejaVentaRouter initQuejaVenta() {
         QuejaVentaRepository quejaVentaRepository = new QuejaVentaRepository();
-        VentaRepository ventaRepository = new VentaRepository(); // Reutilizamos
-        PublicacionRepository publicacionRepository = new PublicacionRepository(); // Reutilizamos
+        VentaRepository ventaRepository = new VentaRepository(); 
+        PublicacionRepository publicacionRepository = new PublicacionRepository(); 
         QuejaVentaService quejaVentaService = new QuejaVentaService(quejaVentaRepository, ventaRepository, publicacionRepository);
         QuejaVentaController quejaVentaController = new QuejaVentaController(quejaVentaService);
         return new QuejaVentaRouter(quejaVentaController);

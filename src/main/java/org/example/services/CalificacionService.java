@@ -26,7 +26,6 @@ public class CalificacionService {
             throw new IllegalArgumentException("La calificación debe estar entre 1 y 5.");
         }
 
-        // Validar que el usuario no califique su propia publicación
         Publicacion publicacion = publicacionRepository.findById(calificacion.getId_publicacion())
                 .orElseThrow(() -> new IllegalArgumentException("La publicación no existe."));
 
@@ -34,7 +33,6 @@ public class CalificacionService {
             throw new IllegalArgumentException("No puedes calificar tu propia publicación.");
         }
 
-        // Validar que el usuario no haya calificado ya esta publicación
         if (calificacionRepository.existsByUsuarioAndPublicacion(calificacion.getId_usuario_califica(), calificacion.getId_publicacion())) {
             throw new IllegalArgumentException("Ya has calificado esta publicación.");
         }

@@ -7,18 +7,15 @@ public class UsuarioBaneado {
     private LocalDateTime fecha;
     private String motivo;
 
-    // Constructor vacío
     public UsuarioBaneado() {
     }
 
-    // Constructor completo
     public UsuarioBaneado(int id_usuario, LocalDateTime fecha, String motivo) {
         this.id_usuario = id_usuario;
         this.fecha = fecha;
         this.motivo = motivo;
     }
 
-    // Getters y Setters
     public int getId_usuario() {
         return id_usuario;
     }

@@ -8,15 +8,13 @@ public class QuejaVenta {
     private int id_emisor;
     private String descripcion_queja;
     private LocalDateTime fecha_emision;
-    private String estado_queja; // ENUM('ABIERTA','EN_PROCESO','CERRADA')
+    private String estado_queja; 
     private String tipo_problema;
     private byte[] imagen;
 
-    // Constructor vacío
     public QuejaVenta() {
     }
 
-    // Constructor completo
     public QuejaVenta(int id, int id_venta, int id_emisor, String descripcion_queja, LocalDateTime fecha_emision, String estado_queja, String tipo_problema, byte[] imagen) {
         this.id = id;
         this.id_venta = id_venta;
@@ -28,7 +26,6 @@ public class QuejaVenta {
         this.imagen = imagen;
     }
 
-    // Getters y Setters
     public int getId() {
         return id;
     }

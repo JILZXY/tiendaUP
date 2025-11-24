@@ -28,7 +28,6 @@ public class UsuarioMembresiaService {
     }
 
     public UsuarioMembresia save(UsuarioMembresia um) throws Exception {
-        // Si la fecha de inicio no se provee, se establece la actual
         if (um.getFecha_inicio() == null) {
             um.setFecha_inicio(LocalDateTime.now());
         }

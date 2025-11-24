@@ -28,7 +28,7 @@ public class UsuarioRepository {
                 }
             }
         }
-        return findById(usuario.getId_usuario()).orElse(usuario); // Recargar para obtener campos por defecto (creado_en)
+        return findById(usuario.getId_usuario()).orElse(usuario);
     }
 
     public void update(Usuario usuario) throws SQLException {

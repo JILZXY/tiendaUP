@@ -11,11 +11,9 @@ public class Venta {
     private int id_comprador;
     private byte[] imagen;
 
-    // Constructor vacío
     public Venta() {
     }
 
-    // Constructor completo
     public Venta(int id, int id_publicacion, int cantidad_vendida, LocalDateTime fecha_venta, float precio_total, int id_comprador, byte[] imagen) {
         this.id = id;
         this.id_publicacion = id_publicacion;
@@ -26,7 +24,6 @@ public class Venta {
         this.imagen = imagen;
     }
 
-    // Getters y Setters
     public int getId() {
         return id;
     }

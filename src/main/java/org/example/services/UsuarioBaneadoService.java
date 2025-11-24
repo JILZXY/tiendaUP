@@ -37,10 +37,9 @@ public class UsuarioBaneadoService {
             ub.setFecha(LocalDateTime.now());
         }
 
-        // Lógica transaccional (idealmente en una transacción de BD)
         UsuarioBaneado baneado = ubRepository.save(ub);
         usuario.setActivo(false);
-        usuarioRepository.update(usuario); // Asumimos que update no modifica la contraseña si es null
+        usuarioRepository.update(usuario);
 
         return baneado;
     }
@@ -51,7 +50,6 @@ public class UsuarioBaneadoService {
         Usuario usuario = usuarioRepository.findById(id_usuario)
                 .orElseThrow(() -> new IllegalArgumentException("El usuario con ID " + id_usuario + " no existe."));
 
-        // Lógica transaccional
         ubRepository.deleteById(id_usuario);
         usuario.setActivo(true);
         usuarioRepository.update(usuario);

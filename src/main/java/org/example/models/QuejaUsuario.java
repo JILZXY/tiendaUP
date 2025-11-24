@@ -8,15 +8,13 @@ public class QuejaUsuario {
     private int id_receptor;
     private String descripcion_queja;
     private LocalDateTime fecha_emision;
-    private String estado_queja; // ENUM('ABIERTA','EN_PROCESO','CERRADA')
+    private String estado_queja; 
     private String motivo_queja;
     private byte[] imagen;
 
-    // Constructor vacío
     public QuejaUsuario() {
     }
 
-    // Constructor completo
     public QuejaUsuario(int id, int id_emisor, int id_receptor, String descripcion_queja, LocalDateTime fecha_emision, String estado_queja, String motivo_queja, byte[] imagen) {
         this.id = id;
         this.id_emisor = id_emisor;

@@ -30,7 +30,6 @@ public class QuejaVentaService {
             throw new IllegalArgumentException("La descripción de la queja no puede estar vacía.");
         }
 
-        // Validar que el emisor sea el comprador o el vendedor
         Venta venta = ventaRepository.findById(queja.getId_venta())
                 .orElseThrow(() -> new IllegalArgumentException("La venta con ID " + queja.getId_venta() + " no existe."));
 
@@ -58,7 +57,6 @@ public class QuejaVentaService {
         if (queja.getId() <= 0) {
             throw new IllegalArgumentException("El ID de la queja no es válido.");
         }
-        // No se valida de nuevo quién es el emisor, solo se actualiza el estado/motivo.
         quejaRepository.update(queja);
     }
 

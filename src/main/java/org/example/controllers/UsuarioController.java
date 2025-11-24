@@ -21,8 +21,7 @@ public class UsuarioController {
     public void register(Context ctx) {
         try {
             Usuario usuario = ctx.bodyAsClass(Usuario.class);
-            // La contraseña viene en el DTO, no se hashea aquí directamente
-            String plainPassword = ctx.queryParam("password"); // O se puede incluir en el body
+            String plainPassword = ctx.queryParam("password"); 
             Usuario savedUsuario = usuarioService.registerUsuario(usuario, plainPassword);
             
             ctx.status(201).json(Map.of("message", "Usuario registrado con éxito.", "userId", savedUsuario.getId_usuario()));
@@ -54,7 +53,6 @@ public class UsuarioController {
 
     public void updateUsuario(Context ctx) {
         try {
-            // El ID del usuario a actualizar se obtiene del token, no del path.
             String userIdFromToken = ctx.header("User-Id");
             int id = Integer.parseInt(userIdFromToken);
 
@@ -102,13 +100,11 @@ public class UsuarioController {
 
     public void getUsuarioById(Context ctx) {
         try {
-            // Este es un endpoint público para ver perfiles, no requiere token.
-            // Si fuera un perfil privado, se usaría el User-Id del header.
             int id = ctx.pathParamAsClass("id", Integer.class).get();
             usuarioService.findById(id)
                     .ifPresentOrElse(
                             usuario -> {
-                                usuario.setContrasena(null); // Nunca devolver la contraseña
+                                usuario.setContrasena(null);
                                 ctx.status(200).json(usuario);
                             },
                             () -> ctx.status(404).result("Usuario no encontrado.")
@@ -122,7 +118,6 @@ public class UsuarioController {
 
     public void getProfile(Context ctx) {
         try {
-            // El middleware ya validó el token y el User-Id.
             String userId = ctx.header("User-Id");
             int id = Integer.parseInt(userId);
             usuarioService.findById(id)

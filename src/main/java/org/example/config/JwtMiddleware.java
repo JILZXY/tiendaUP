@@ -27,9 +27,7 @@ public class JwtMiddleware implements Handler {
 
         try {
             tokenManager.validateToken(token, userIdHeader);
-            // Si el token es válido, la petición continúa hacia el controlador.
         } catch (JwtException e) {
-            // Si el token es inválido (expirado, firma incorrecta, etc.)
             ctx.status(401).result("Token inválido o expirado: " + e.getMessage());
         } catch (Exception e) {
             ctx.status(500).result("Error interno al validar el token.");

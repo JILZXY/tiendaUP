@@ -57,7 +57,7 @@ public class UsuarioService {
 
         // Encriptar la contraseña
         String hashedPassword = Password.hash(plainPassword).withBcrypt().getResult();
-        usuario.setContrasena(hashedPassword.getBytes()); // Guardamos el hash como bytes
+        usuario.setContrasena(hashedPassword.getBytes()); 
 
         try {
             return usuarioRepository.save(usuario);
@@ -78,7 +78,7 @@ public class UsuarioService {
         if (plainPassword != null && !plainPassword.isEmpty()) {
             if (plainPassword.length() < 8) throw new IllegalArgumentException("La contraseña debe tener al menos 8 caracteres.");
             String hashedPassword = Password.hash(plainPassword).withBcrypt().getResult();
-            usuario.setContrasena(hashedPassword.getBytes()); // Guardamos el hash como bytes
+            usuario.setContrasena(hashedPassword.getBytes()); 
         }
 
         try {

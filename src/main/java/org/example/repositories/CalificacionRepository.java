@@ -99,7 +99,6 @@ public class CalificacionRepository {
             pstmt.setInt(1, idPublicacion);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    // rs.getFloat(1) devolverá 0.0 si no hay resultados, por lo que verificamos si fue NULL.
                     float average = rs.getFloat(1);
                     return rs.wasNull() ? Optional.empty() : Optional.of(average);
                 }

@@ -28,7 +28,6 @@ public class QuejaUsuarioService {
 
     public QuejaUsuario save(QuejaUsuario queja) throws Exception {
         validateQueja(queja);
-        // Asignar estado por defecto si no viene en la petición
         if (queja.getEstado_queja() == null) {
             queja.setEstado_queja("ABIERTA");
         }

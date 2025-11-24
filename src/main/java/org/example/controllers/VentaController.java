@@ -13,12 +13,10 @@ public class VentaController {
     }
 
     public void saveVenta(Context ctx) {
-        // El objeto Venta se recibe como JSON en el cuerpo de la petición
         try {
             Venta venta = ctx.bodyAsClass(Venta.class);
             UploadedFile uploadedFile = ctx.uploadedFile("imagen");
             if (uploadedFile != null) {
-                // Asumo que la imagen vendrá en otro formato o ya no es necesaria aquí
             }
             Venta savedVenta = ventaService.save(venta);
             ctx.status(201).json(savedVenta);
@@ -46,7 +44,6 @@ public class VentaController {
             venta.setId(id);
             UploadedFile uploadedFile = ctx.uploadedFile("imagen");
             if (uploadedFile != null) {
-                // Asumo que la imagen vendrá en otro formato o ya no es necesaria aquí
             }
             ventaService.update(venta);
             ctx.status(204);

@@ -10,11 +10,9 @@ public class Notificacion {
     private boolean leida;
     private String tipo;
 
-    // Constructor vacío
     public Notificacion() {
     }
 
-    // Constructor completo
     public Notificacion(int id, int id_usuario, String mensaje, LocalDateTime fecha_envio, boolean leida, String tipo) {
         this.id = id;
         this.id_usuario = id_usuario;
@@ -24,7 +22,6 @@ public class Notificacion {
         this.tipo = tipo;
     }
 
-    // Getters y Setters
     public int getId() {
         return id;
     }

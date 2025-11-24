@@ -30,7 +30,6 @@ public class Publicacion {
         this.id_categoria = id_categoria;
     }
 
-    // Getters y Setters
     public int getId_publicacion() {
         return id_publicacion;
     }

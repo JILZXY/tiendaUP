@@ -26,7 +26,6 @@ public class Usuario {
         this.actualizado_en = actualizado_en;
     }
 
-    // Getters y Setters
     public int getId_usuario() {
         return id_usuario;
     }

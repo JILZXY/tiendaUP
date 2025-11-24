@@ -32,7 +32,6 @@ public class VentaRepository {
         return venta;
     }
 
-    // Nota: Actualizar una venta es poco común, pero se incluye por completitud.
     public void update(Venta venta) throws SQLException {
         String sql = "UPDATE VENTA SET id_publicacion = ?, cantidad_vendida = ?, fecha_venta = ?, precio_total = ?, id_comprador = ?, imagen = ? WHERE id = ?";
         try (Connection conn = ConfigDB.getDataSource().getConnection();
@@ -85,7 +84,6 @@ public class VentaRepository {
         return ventas;
     }
 
-        // Obtener publicaciones ordenadas por total de ventas (cantidad * precio)
     public List<Integer> findPublicacionesMasVendidas() throws SQLException {
         String sql = """
             SELECT v.id_publicacion, SUM(v.cantidad_vendida) AS total_vendido

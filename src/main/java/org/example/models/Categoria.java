@@ -5,18 +5,15 @@ public class Categoria {
     private String tipo;
     private String descripcion;
 
-    // Constructor vacío
     public Categoria() {
     }
 
-    // Constructor completo
     public Categoria(int id_categoria, String tipo, String descripcion) {
         this.id_categoria = id_categoria;
         this.tipo = tipo;
         this.descripcion = descripcion;
     }
 
-    // Getters y Setters
     public int getId_categoria() {
         return id_categoria;
     }
