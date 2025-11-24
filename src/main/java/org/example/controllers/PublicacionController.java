@@ -1,10 +1,14 @@
 package org.example.controllers;
 
 import io.javalin.http.Context;
+import io.javalin.http.UploadedFile;
 import org.example.models.Publicacion;
 import org.example.services.PublicacionService;
 
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Optional;
 
 public class PublicacionController {
     private final PublicacionService publicacionService;
@@ -15,11 +19,51 @@ public class PublicacionController {
 
     public void savePublicacion(Context ctx) {
         try {
-            Publicacion publicacion = ctx.bodyAsClass(Publicacion.class);
+            // Crear objeto Publicacion manualmente desde form params
+            Publicacion publicacion = new Publicacion();
+            publicacion.setTitulo_publicacion(ctx.formParam("titulo_publicacion"));
+            publicacion.setDescripcion_publicacion(ctx.formParam("descripcion_publicacion"));
+            publicacion.setId_vendedor(Integer.parseInt(ctx.formParam("id_vendedor")));
+            publicacion.setPrecio_producto(Float.parseFloat(ctx.formParam("precio_producto")));
+
+            // Parsear fecha de expiración
+            String fechaExpiracionStr = ctx.formParam("fecha_expiracion");
+            if (fechaExpiracionStr != null && !fechaExpiracionStr.isEmpty()) {
+                publicacion.setFecha_expiracion(LocalDateTime.parse(fechaExpiracionStr, DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+            }
+
+            // Parsear id_categoria opcional
+            String idCategoriaStr = ctx.formParam("id_categoria");
+            if (idCategoriaStr != null && !idCategoriaStr.isEmpty()) {
+                publicacion.setId_categoria(Integer.parseInt(idCategoriaStr));
+            }
+
+            // Manejo de la imagen opcional
+            UploadedFile uploadedFile = ctx.uploadedFile("foto_publicacion");
+            if (uploadedFile != null) {
+                // Validar tipo MIME
+                String contentType = uploadedFile.contentType();
+                if (contentType == null || !contentType.startsWith("image/")) {
+                    ctx.status(400).result("El archivo debe ser una imagen.");
+                    return;
+                }
+                // Validar tamaño máximo (5MB)
+                byte[] imagenBytes = uploadedFile.content().readAllBytes();
+                if (imagenBytes.length > 5 * 1024 * 1024) {
+                    ctx.status(400).result("La imagen no debe superar los 5MB.");
+                    return;
+                }
+                publicacion.setFoto_publicacion(imagenBytes);
+            }
+
             Publicacion savedPublicacion = publicacionService.savePublicacion(publicacion);
             ctx.status(201).json(savedPublicacion);
-        }  catch (Exception e) {
-            ctx.status(500).json(e.getMessage());
+        } catch (NumberFormatException e) {
+            ctx.status(400).result("Error de formato en uno de los campos numéricos: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result(e.getMessage());
+        } catch (Exception e) {
+            ctx.status(500).result("Error al guardar la publicación: " + e.getMessage());
         }
     }
 

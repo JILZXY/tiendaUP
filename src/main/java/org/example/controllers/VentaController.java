@@ -5,6 +5,8 @@ import io.javalin.http.UploadedFile;
 import org.example.models.Venta;
 import org.example.services.VentaService;
 
+import java.util.Optional;
+
 public class VentaController {
     private final VentaService ventaService;
 
@@ -14,10 +16,31 @@ public class VentaController {
 
     public void saveVenta(Context ctx) {
         try {
-            Venta venta = ctx.bodyAsClass(Venta.class);
+            // Crear objeto Venta manualmente desde form params
+            Venta venta = new Venta();
+            venta.setId_publicacion(Integer.parseInt(ctx.formParam("id_publicacion")));
+            venta.setCantidad_vendida(Integer.parseInt(ctx.formParam("cantidad_vendida")));
+            venta.setPrecio_total(Float.parseFloat(ctx.formParam("precio_total")));
+            venta.setId_comprador(Integer.parseInt(ctx.formParam("id_comprador")));
+
+            // Manejo de la imagen opcional
             UploadedFile uploadedFile = ctx.uploadedFile("imagen");
             if (uploadedFile != null) {
+                // Validar tipo MIME
+                String contentType = uploadedFile.contentType();
+                if (contentType == null || !contentType.startsWith("image/")) {
+                    ctx.status(400).result("El archivo debe ser una imagen.");
+                    return;
+                }
+                // Validar tamaño máximo (5MB)
+                byte[] imagenBytes = uploadedFile.content().readAllBytes();
+                if (imagenBytes.length > 5 * 1024 * 1024) {
+                    ctx.status(400).result("La imagen no debe superar los 5MB.");
+                    return;
+                }
+                venta.setImagen(imagenBytes);
             }
+
             Venta savedVenta = ventaService.save(venta);
             ctx.status(201).json(savedVenta);
         } catch (IllegalArgumentException e) {
@@ -42,12 +65,9 @@ public class VentaController {
             int id = ctx.pathParamAsClass("id", Integer.class).get();
             Venta venta = ctx.bodyAsClass(Venta.class);
             venta.setId(id);
-            UploadedFile uploadedFile = ctx.uploadedFile("imagen");
-            if (uploadedFile != null) {
-            }
             ventaService.update(venta);
             ctx.status(204);
-        } catch ( IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
             ctx.status(400).result("Datos de venta o ID inválidos.");
         } catch (Exception e) {
             ctx.status(500).result("Error al actualizar la venta: " + e.getMessage());
