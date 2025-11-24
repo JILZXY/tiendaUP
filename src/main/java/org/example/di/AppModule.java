@@ -1,6 +1,7 @@
 package org.example.di;
 
 import org.example.controllers.CalificacionController;
+import org.example.config.TokenManager;
 import org.example.controllers.CategoriaController;
 import org.example.controllers.MembresiaTipoController;
 import org.example.controllers.NotificacionController;
@@ -58,10 +59,10 @@ public class AppModule {
         return new RolRouter(rolController);
     }
 
-    public static UsuarioRouter initUsuario() {
+    public static UsuarioRouter initUsuario(TokenManager tokenManager) {
         UsuarioRepository usuarioRepository = new UsuarioRepository();
         UsuarioService usuarioService = new UsuarioService(usuarioRepository);
-        UsuarioController usuarioController = new UsuarioController(usuarioService);
+        UsuarioController usuarioController = new UsuarioController(usuarioService, tokenManager);
         return new UsuarioRouter(usuarioController);
     }
 

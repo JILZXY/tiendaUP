@@ -1,6 +1,8 @@
 package org.example;
 
 import io.javalin.Javalin;
+import org.example.config.JwtMiddleware;
+import org.example.config.TokenManager;
 import org.example.di.AppModule;
 import io.javalin.plugin.bundled.CorsPluginConfig;
 
@@ -15,8 +17,13 @@ public class Main {
 
         app.get("/", ctx -> ctx.result("Hello World"));
 
+        TokenManager tokenManager = new TokenManager();
+        JwtMiddleware jwtMiddleware = new JwtMiddleware(tokenManager);
+
+        app.before("/usuario/profile", jwtMiddleware);
+
         AppModule.initRol().register(app);
-        AppModule.initUsuario().register(app);
+        AppModule.initUsuario(tokenManager).register(app);
         AppModule.initMembresiaTipo().register(app);
         AppModule.initUsuarioMembresia().register(app);
         AppModule.initPublicacion().register(app);

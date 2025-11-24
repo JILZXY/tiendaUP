@@ -3,7 +3,7 @@ package org.example.services;
 import org.example.models.LoginDTO;
 import org.example.models.Usuario;
 import org.example.repositories.UsuarioRepository;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import com.password4j.Password;
 
 import javax.security.auth.login.LoginException;
 import java.sql.SQLException;
@@ -13,12 +13,10 @@ import java.util.regex.Pattern;
 
 public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
-    private final BCryptPasswordEncoder passwordEncoder;
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^\\d{6}@.+\\.upchiapas\\.edu\\.mx$");
 
     public UsuarioService(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
-        this.passwordEncoder = new BCryptPasswordEncoder();
     }
 
     private void validateUsuario(Usuario usuario) {
@@ -50,15 +48,16 @@ public class UsuarioService {
     }
 
 
-    public Usuario save(Usuario usuario, String plainPassword) throws Exception {
+    public Usuario registerUsuario(Usuario usuario, String plainPassword) throws Exception {
         if (plainPassword == null || plainPassword.length() < 8) {
             throw new IllegalArgumentException("La contraseña debe tener al menos 8 caracteres.");
         }
         validateUsuario(usuario);
+        usuario.setActivo(true);
 
         // Encriptar la contraseña
-        String hashedPassword = passwordEncoder.encode(plainPassword);
-        usuario.setContrasena(hashedPassword.getBytes());
+        String hashedPassword = Password.hash(plainPassword).withBcrypt().getResult();
+        usuario.setContrasena(hashedPassword.getBytes()); // Guardamos el hash como bytes
 
         try {
             return usuarioRepository.save(usuario);
@@ -78,8 +77,8 @@ public class UsuarioService {
 
         if (plainPassword != null && !plainPassword.isEmpty()) {
             if (plainPassword.length() < 8) throw new IllegalArgumentException("La contraseña debe tener al menos 8 caracteres.");
-            String hashedPassword = passwordEncoder.encode(plainPassword);
-            usuario.setContrasena(hashedPassword.getBytes());
+            String hashedPassword = Password.hash(plainPassword).withBcrypt().getResult();
+            usuario.setContrasena(hashedPassword.getBytes()); // Guardamos el hash como bytes
         }
 
         try {
@@ -89,18 +88,18 @@ public class UsuarioService {
         }
     }
 
-    public Usuario login(LoginDTO loginData) throws Exception {
-        Usuario usuario = usuarioRepository.findByEmail(loginData.getCorreo_usuario())
+    public Usuario loginUsuario(String email, String password) throws Exception {
+        Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new LoginException("Credenciales inválidas."));
 
         if (!usuario.isActivo()) {
             throw new LoginException("La cuenta de usuario está inactiva.");
         }
 
-        String storedHash = new String(usuario.getContrasena());
+        // Verificar la contraseña con Password4j
+        boolean passwordVerified = Password.check(password, new String(usuario.getContrasena())).withBcrypt();
 
-        if (passwordEncoder.matches(loginData.getContrasena(), storedHash)) {
-            usuario.setContrasena(null);
+        if (passwordVerified) {
             return usuario;
         } else {
             throw new LoginException("Credenciales inválidas.");
