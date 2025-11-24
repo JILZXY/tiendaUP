@@ -1,56 +1,54 @@
 package org.example.services;
+
 import org.example.models.Publicacion;
-import org.example.repositories.RepositoryPublicacion;
+import org.example.models.Usuario;
+import org.example.repositories.PublicacionRepository;
+import org.example.repositories.UsuarioRepository;
+
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
+
 public class PublicacionService {
-    private final RepositoryPublicacion repositoryPublicacion;
-    public PublicacionService(RepositoryPublicacion repositoryPublicacion) {
-        this.repositoryPublicacion = repositoryPublicacion;
+    private final PublicacionRepository publicacionRepository;
+
+    public PublicacionService(PublicacionRepository publicacionRepository) {
+        this.publicacionRepository = publicacionRepository;
     }
-    public void savePublication(Publicacion publicacion) throws SQLException{
-        if(publicacion.getTitulo_publicacion()==null || publicacion.getTitulo_publicacion().trim().isEmpty()){
-            throw new IllegalArgumentException("El nombre del producto no puede estar vacío.");
-        }
-        if(publicacion.getPrecio_producto()<0){
-            throw new IllegalArgumentException("El precio debe ser mayor a 0.");
-        }
-        if (publicacion.getDescripcion_publicacion()==null || publicacion.getDescripcion_publicacion().trim().isEmpty()) {
-            throw new IllegalArgumentException("La descripcion es obligatoria");
-        }
-        String categoria = publicacion.getCategoria_producto();
-        if(categoria==null || categoria.equals("") || categoria.equals("Categoría")){
-            throw new IllegalArgumentException("Debes seleccionar una");
-        }
-        int calificacion = publicacion.getCalificacion();
-        if(calificacion<0 || calificacion>5){
-            throw new IllegalArgumentException("La calificacion debe ser menor a cinco y mayor a 0");
-        }
-        if(publicacion.getExistencia_producto()<1){
-            throw new IllegalArgumentException("La existencia debe ser mayor a 0");
-        }
-        String estado= publicacion.getEstado_publicacion();
-        if(estado == null || !(estado.equals("Activa") || estado.equals("Inactiva"))){
-            throw new IllegalArgumentException("El estado no puede ser diferente de activo o inactivo");
-        }
-        repositoryPublicacion.savePublication(publicacion);
+
+    public Publicacion savePublicacion(Publicacion publicacion) throws SQLException {
+
+        return publicacionRepository.save(publicacion);
     }
-    public void deletePublication(Publicacion publicacion) throws SQLException{
-        if(publicacion == null) {
-            throw new IllegalArgumentException("La publicación no puede ser nula");
+
+    public List<Publicacion> getAllPublicaciones() throws SQLException {
+        return publicacionRepository.findAll();
+    }
+
+    public Optional<Publicacion> getPublicacionById(int id) throws SQLException {
+        return publicacionRepository.findById(id);
+    }
+
+    public void updatePublicacion(Publicacion publicacion) throws SQLException {
+        publicacionRepository.update(publicacion);
+    }
+
+    public void deletePublicacion(int id) throws SQLException {
+        publicacionRepository.deleteById(id);
+    }
+
+    public List<Publicacion> getPublicacionesByCategoria(int idCategoria) throws SQLException {
+        return publicacionRepository.findByCategoria(idCategoria);
+    }
+
+    public List<Publicacion> getPublicacionesByTitulo(String titulo) throws SQLException {
+        if (titulo == null || titulo.trim().isEmpty()) {
+            return List.of();
         }
-        repositoryPublicacion.deletePublication(publicacion);
+        return publicacionRepository.findByTitulo(titulo);
     }
-    public List<Publicacion> getPublications(int id) throws SQLException{
-        return repositoryPublicacion.getMyPublication(id);
-    }
-    public List<Publicacion> getPublicationCategories(String categoria) throws SQLException{
-        if(categoria == null || categoria.trim().isEmpty()) {
-            throw new IllegalArgumentException("Debe especificarse una categoría");
-        }
-        return repositoryPublicacion.getPublicationsByCategory(categoria);
-    }
-    public Publicacion getPublicationById(int id) throws SQLException{
-        return repositoryPublicacion.getPublicationById(id);
+
+    public List<Publicacion> getPremiumSellerPublications() throws SQLException {
+        return publicacionRepository.findPremiumSellerPublications();
     }
 }

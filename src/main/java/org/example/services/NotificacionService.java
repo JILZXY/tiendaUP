@@ -1,75 +1,64 @@
 package org.example.services;
 
 import org.example.models.Notificacion;
-import org.example.models.Usuario;
-import org.example.repositories.RepositoryNotificacion;
-import org.example.repositories.RepositoryUsuario;
+import org.example.repositories.NotificacionRepository;
+
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 public class NotificacionService {
+    private final NotificacionRepository notificacionRepository;
 
-    private final RepositoryNotificacion repositoryNotificacion;
-    private final RepositoryUsuario repositoryUsuario;
-
-    public NotificacionService(RepositoryNotificacion repositoryNotificacion, RepositoryUsuario repositoryUsuario) {
-        this.repositoryNotificacion = repositoryNotificacion;
-        this.repositoryUsuario = repositoryUsuario;
+    public NotificacionService(NotificacionRepository notificacionRepository) {
+        this.notificacionRepository = notificacionRepository;
     }
 
-    public void enviarNotificacion(Notificacion notificacion) throws Exception {
-
-        if (notificacion == null || notificacion.getUsuario() == null) {
-            throw new IllegalArgumentException("La notificación y su usuario receptor son obligatorios.");
+    private void validateNotificacion(Notificacion notificacion) {
+        if (notificacion.getId_usuario() <= 0) {
+            throw new IllegalArgumentException("El ID de usuario no es válido.");
         }
         if (notificacion.getMensaje() == null || notificacion.getMensaje().trim().isEmpty()) {
-            throw new IllegalArgumentException("El mensaje de la notificación no puede estar vacío.");
+            throw new IllegalArgumentException("El mensaje no puede estar vacío.");
         }
-
-        Usuario receptor = repositoryUsuario.getById(notificacion.getUsuario().getId());
-        if (receptor == null) {
-            throw new Exception("No se puede enviar la notificación: el usuario receptor no existe.");
-        }
-
-        try {
-            repositoryNotificacion.save(notificacion);
-        } catch (SQLException e) {
-            throw new Exception("Error en la base de datos al registrar la notificación: " + e.getMessage(), e);
+        if (notificacion.getTipo() == null || notificacion.getTipo().trim().isEmpty()) {
+            throw new IllegalArgumentException("El tipo de notificación no puede estar vacío.");
         }
     }
 
-    public void marcarComoLeida(int notificacionId) throws Exception {
-        if (notificacionId <= 0) {
-            throw new IllegalArgumentException("ID de notificación no válido.");
-        }
-
+    public Notificacion save(Notificacion notificacion) throws Exception {
+        validateNotificacion(notificacion);
         try {
-            repositoryNotificacion.updateLeida(notificacionId, true);
+            return notificacionRepository.save(notificacion);
         } catch (SQLException e) {
-            throw new Exception("Error en la base de datos al intentar marcar la notificación como leída: " + e.getMessage(), e);
+            throw new Exception("Error al guardar la notificación: " + e.getMessage(), e);
         }
     }
 
-    public List<Notificacion> getNotificacionesPorUsuario(int userId) throws Exception {
-        if (userId <= 0) {
-            throw new IllegalArgumentException("ID de usuario no válido.");
+    public void update(Notificacion notificacion) throws Exception {
+        if (notificacion.getId() <= 0) {
+            throw new IllegalArgumentException("El ID de la notificación no es válido.");
         }
-
-        if (repositoryUsuario.getById(userId) == null) {
-            throw new Exception("Usuario no encontrado, no se puede obtener su lista de notificaciones.");
-        }
-
-        try {
-            return repositoryNotificacion.getByUserId(userId);
-        } catch (SQLException e) {
-            throw new Exception("Error en la base de datos al obtener las notificaciones: " + e.getMessage(), e);
-        }
+        validateNotificacion(notificacion);
+        notificacionRepository.update(notificacion);
     }
 
-    public Notificacion getNotificacionById(int id) throws SQLException {
-        if (id <= 0) {
-            throw new IllegalArgumentException("ID de notificación no válido.");
-        }
-        return repositoryNotificacion.getById(id);
+    public void deleteById(int id) throws Exception {
+        if (id <= 0) throw new IllegalArgumentException("El ID no es válido.");
+        notificacionRepository.deleteById(id);
+    }
+
+    public Optional<Notificacion> findById(int id) throws Exception {
+        if (id <= 0) throw new IllegalArgumentException("El ID no es válido.");
+        return notificacionRepository.findById(id);
+    }
+
+    public List<Notificacion> findAll() throws Exception {
+        return notificacionRepository.findAll();
+    }
+
+    public List<Notificacion> findByUserId(int idUsuario) throws Exception {
+        if (idUsuario <= 0) throw new IllegalArgumentException("El ID de usuario no es válido.");
+        return notificacionRepository.findByUserId(idUsuario);
     }
 }

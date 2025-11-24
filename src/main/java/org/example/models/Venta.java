@@ -4,64 +4,82 @@ import java.time.LocalDateTime;
 
 public class Venta {
     private int id;
-    private Publicacion publicacion;
-    private int cantidadVendida;
-    private LocalDateTime fechaVenta;
-    private float precioTotal;
-    private Comprador comprador;
-    public Venta(){
+    private int id_publicacion;
+    private int cantidad_vendida;
+    private LocalDateTime fecha_venta;
+    private float precio_total;
+    private int id_comprador;
+    private byte[] imagen;
 
+    // Constructor vacío
+    public Venta() {
     }
-    public Venta(int id, Publicacion publicacion, Comprador comprador, int cantidadVendida, LocalDateTime fechaVenta, float precioTotal) {
-        this.comprador = comprador;
+
+    // Constructor completo
+    public Venta(int id, int id_publicacion, int cantidad_vendida, LocalDateTime fecha_venta, float precio_total, int id_comprador, byte[] imagen) {
         this.id = id;
-        this.publicacion = publicacion;
-        this.cantidadVendida = cantidadVendida;
-        this.fechaVenta = fechaVenta;
-        this.precioTotal = precioTotal;
+        this.id_publicacion = id_publicacion;
+        this.cantidad_vendida = cantidad_vendida;
+        this.fecha_venta = fecha_venta;
+        this.precio_total = precio_total;
+        this.id_comprador = id_comprador;
+        this.imagen = imagen;
     }
+
+    // Getters y Setters
     public int getId() {
         return id;
     }
+
     public void setId(int id) {
         this.id = id;
     }
-    public Comprador getComprador() {
-        return comprador;
-    }
-    public void setComprador(Comprador comprador) {
-        this.comprador = comprador;
-    }
-    public Publicacion getPublicacion() {
-        return publicacion;
-    }
-    public void setPublicacion(Publicacion publicacion) {
-        this.publicacion = publicacion;
+
+    public int getId_publicacion() {
+        return id_publicacion;
     }
 
-    public int getCantidadVendida() {
-        return cantidadVendida;
+    public void setId_publicacion(int id_publicacion) {
+        this.id_publicacion = id_publicacion;
     }
 
-    public void setCantidadVendida(int cantidadVendida) {
-        this.cantidadVendida = cantidadVendida;
+    public int getCantidad_vendida() {
+        return cantidad_vendida;
     }
 
-    public LocalDateTime getFechaVenta() {
-        return fechaVenta;
+    public void setCantidad_vendida(int cantidad_vendida) {
+        this.cantidad_vendida = cantidad_vendida;
     }
 
-    public void setFechaVenta(LocalDateTime fechaVenta) {
-        this.fechaVenta = fechaVenta;
+    public LocalDateTime getFecha_venta() {
+        return fecha_venta;
     }
 
-    public float getPrecioTotal() {
-        return precioTotal;
+    public void setFecha_venta(LocalDateTime fecha_venta) {
+        this.fecha_venta = fecha_venta;
     }
 
-    public void setPrecioTotal(float precioTotal) {
-        this.precioTotal = precioTotal;
+    public float getPrecio_total() {
+        return precio_total;
     }
 
+    public void setPrecio_total(float precio_total) {
+        this.precio_total = precio_total;
+    }
 
+    public int getId_comprador() {
+        return id_comprador;
+    }
+
+    public void setId_comprador(int id_comprador) {
+        this.id_comprador = id_comprador;
+    }
+
+    public byte[] getImagen() {
+        return imagen;
+    }
+
+    public void setImagen(byte[] imagen) {
+        this.imagen = imagen;
+    }
 }

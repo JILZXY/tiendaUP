@@ -11,7 +11,7 @@ public class ConfigDB {
             Dotenv dotenv = Dotenv.load();
             String host = dotenv.get("DB_HOST");
             String port = dotenv.get("DB_PORT");
-            String dbName = dotenv.get("DB_NAME");
+            String dbName = dotenv.get("DB_SCHEMA");
             String user = dotenv.get("DB_USER");
             String password = dotenv.get("DB_PASS");
             String url = "jdbc:mysql://" + host + ":" + port + "/" + dbName;

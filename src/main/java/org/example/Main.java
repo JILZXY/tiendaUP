@@ -1,9 +1,31 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import io.javalin.Javalin;
+import org.example.di.AppModule;
+import io.javalin.plugin.bundled.CorsPluginConfig;
+
 public class Main {
     public static void main(String[] args) {
 
+        Javalin app = Javalin.create(config -> {
+            config.bundledPlugins.enableCors(cors -> {
+                cors.addRule(CorsPluginConfig.CorsRule::anyHost);
+            });
+        }).start(7000);
+
+        app.get("/", ctx -> ctx.result("Hello World"));
+
+        AppModule.initRol().register(app);
+        AppModule.initUsuario().register(app);
+        AppModule.initMembresiaTipo().register(app);
+        AppModule.initUsuarioMembresia().register(app);
+        AppModule.initPublicacion().register(app);
+        AppModule.initVenta().register(app);
+        AppModule.initCalificacion().register(app);
+        AppModule.initCategoria().register(app);
+        AppModule.initNotificacion().register(app);
+        AppModule.initUsuarioBaneado().register(app);
+        AppModule.initQuejaUsuario().register(app);
+        AppModule.initQuejaVenta().register(app);
     }
 }

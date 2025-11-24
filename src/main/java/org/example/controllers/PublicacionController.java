@@ -1,79 +1,67 @@
 package org.example.controllers;
+
+import io.javalin.http.Context;
 import org.example.models.Publicacion;
 import org.example.services.PublicacionService;
-import io.javalin.http.Context;
+
 import java.sql.SQLException;
-import java.util.List;
 
 public class PublicacionController {
     private final PublicacionService publicacionService;
-    public PublicacionController(PublicacionService publicacionService){
+
+    public PublicacionController(PublicacionService publicacionService) {
         this.publicacionService = publicacionService;
     }
-    public void savePublication(Context ctx) {
+
+    public void savePublicacion(Context ctx) {
         try {
             Publicacion publicacion = ctx.bodyAsClass(Publicacion.class);
-            publicacionService.savePublication(publicacion);
-            ctx.status(201).result("Publicación guardada con éxito!");
-        } catch (IllegalArgumentException e) {
-            ctx.status(400).result(e.getMessage());
-        } catch (SQLException e) {
-            ctx.status(500).result("Error al guardar la publicación");
-        } catch (Exception e) {
-            ctx.status(500).result("Error inesperado");
+            Publicacion savedPublicacion = publicacionService.savePublicacion(publicacion);
+            ctx.status(201).json(savedPublicacion);
+        }  catch (Exception e) {
+            ctx.status(500).json(e.getMessage());
         }
     }
-    public void deletePublication(Context ctx) {
-        try {
-            int idPublicacion = Integer.parseInt(ctx.pathParam("id")); // recibe id de la URL
-            Publicacion pub = publicacionService.getPublicationById(idPublicacion);
-            if (pub == null) {
-                ctx.status(404).result("No se encontró la publicación");
-                return;
-            }
-            publicacionService.deletePublication(pub);
-            ctx.status(200).result("Publicación eliminada correctamente");
-        } catch (SQLException e) {
-            ctx.status(500).result("Error al eliminar la publicación");
-        } catch (NumberFormatException e) {
-            ctx.status(400).result("ID inválido");
-        }
+
+    public void getAllPublicaciones(Context ctx) throws SQLException {
+        ctx.json(publicacionService.getAllPublicaciones());
     }
-    public void getMyPublications(Context ctx) {
-        try {
-            int idVendedor = Integer.parseInt(ctx.pathParam("id"));
-            List<Publicacion> publicaciones = publicacionService.getPublications(idVendedor);
-            ctx.json(publicaciones);
-        } catch (SQLException e) {
-            ctx.status(500).result("Error al obtener publicaciones");
-        } catch (NumberFormatException e) {
-            ctx.status(400).result("ID inválido");
-        }
+
+    public void getPublicacionById(Context ctx) throws SQLException {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        publicacionService.getPublicacionById(id)
+                .ifPresentOrElse(ctx::json, () -> ctx.status(404));
     }
-    public void getPublicationsByCategory(Context ctx) {
-        try {
-            String categoria = ctx.pathParam("categoria");
-            List<Publicacion> publicaciones = publicacionService.getPublicationCategories(categoria);
-            ctx.json(publicaciones);
-        } catch (IllegalArgumentException e) {
-            ctx.status(400).result(e.getMessage());
-        } catch (SQLException e) {
-            ctx.status(500).result("Error al obtener publicaciones");
-        }
+
+    public void updatePublicacion(Context ctx) throws SQLException {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        Publicacion publicacion = ctx.bodyAsClass(Publicacion.class);
+        publicacion.setId_publicacion(id);
+        publicacionService.updatePublicacion(publicacion);
+        ctx.status(204);
     }
-    public void getPublicationById(Context ctx) {
+
+    public void deletePublicacion(Context ctx) throws SQLException {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        publicacionService.deletePublicacion(id);
+        ctx.status(204);
+    }
+
+    public void getPublicacionesByCategoria(Context ctx) throws SQLException {
+        int idCategoria = Integer.parseInt(ctx.pathParam("id_categoria"));
+        ctx.json(publicacionService.getPublicacionesByCategoria(idCategoria));
+    }
+
+    public void getPublicacionesByTitulo(Context ctx) throws SQLException {
+        String titulo = ctx.queryParam("titulo");
+        ctx.json(publicacionService.getPublicacionesByTitulo(titulo));
+    }
+
+    public void getPremiumPublications(Context ctx) {
         try {
-            int id = Integer.parseInt(ctx.pathParam("id"));
-            Publicacion pub = publicacionService.getPublicationById(id);
-            if (pub == null) {
-                ctx.status(404).result("Publicación no encontrada");
-                return;
-            }
-            ctx.json(pub);
+            ctx.json(publicacionService.getPremiumSellerPublications());
         } catch (SQLException e) {
-            ctx.status(500).result("Error al obtener la publicación");
-        } catch (NumberFormatException e) {
-            ctx.status(400).result("ID inválido");
+            ctx.status(500).result("Error de base de datos: " + e.getMessage());
         }
     }
 }

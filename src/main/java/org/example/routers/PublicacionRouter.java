@@ -1,25 +1,24 @@
 package org.example.routers;
-import org.example.controllers.PublicacionController;
+
 import io.javalin.Javalin;
+import org.example.controllers.PublicacionController;
 
 public class PublicacionRouter {
     private final PublicacionController publicacionController;
+
     public PublicacionRouter(PublicacionController publicacionController) {
         this.publicacionController = publicacionController;
     }
+
     public void register(Javalin app) {
-        app.post("/publicaciones", publicacionController::savePublication);
-
-        // Borrar publicación por ID
-        app.delete("/publicaciones/:id", publicacionController::deletePublication);
-
-        // Obtener todas las publicaciones de un vendedor por ID
-        app.get("/publicaciones/vendedor/:id", publicacionController::getMyPublications);
-
-        // Obtener publicación por ID
-        app.get("/publicaciones/:id", publicacionController::getPublicationById);
-
-        // Obtener publicaciones por categoría
-        app.get("/publicaciones/categoria/:categoria", publicacionController::getPublicationsByCategory);
+        String basePath = "/publicacion";
+        app.post(basePath, publicacionController::savePublicacion);
+        app.get(basePath, publicacionController::getAllPublicaciones);
+        app.get(basePath + "/{id}", publicacionController::getPublicacionById);
+        app.put(basePath + "/{id}", publicacionController::updatePublicacion);
+        app.delete(basePath + "/{id}", publicacionController::deletePublicacion);
+        app.get(basePath + "/categoria/{id_categoria}", publicacionController::getPublicacionesByCategoria);
+        app.get(basePath + "/buscar", publicacionController::getPublicacionesByTitulo);
+        app.get(basePath + "/premium", publicacionController::getPremiumPublications);
     }
 }

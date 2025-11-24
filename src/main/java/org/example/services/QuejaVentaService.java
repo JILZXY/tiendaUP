@@ -1,105 +1,78 @@
 package org.example.services;
 
+import org.example.models.Publicacion;
 import org.example.models.QuejaVenta;
 import org.example.models.Venta;
-import org.example.models.Usuario;
-import org.example.models.Administrador;
-import org.example.repositories.RepositoryQuejaVenta;
-import org.example.repositories.RepositoryVenta;
-import org.example.repositories.RepositoryUsuario;
+import org.example.repositories.PublicacionRepository;
+import org.example.repositories.QuejaVentaRepository;
+import org.example.repositories.VentaRepository;
+
 import java.sql.SQLException;
-import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public class QuejaVentaService {
+    private final QuejaVentaRepository quejaRepository;
+    private final VentaRepository ventaRepository;
+    private final PublicacionRepository publicacionRepository;
 
-    private final RepositoryQuejaVenta repositoryQuejaVenta;
-    private final RepositoryVenta repositoryVenta;
-    private final RepositoryUsuario repositoryUsuario;
-
-    public QuejaVentaService(RepositoryQuejaVenta repositoryQuejaVenta, RepositoryVenta repositoryVenta, RepositoryUsuario repositoryUsuario) {
-        this.repositoryQuejaVenta = repositoryQuejaVenta;
-        this.repositoryVenta = repositoryVenta;
-        this.repositoryUsuario = repositoryUsuario;
+    public QuejaVentaService(QuejaVentaRepository quejaRepository, VentaRepository ventaRepository, PublicacionRepository publicacionRepository) {
+        this.quejaRepository = quejaRepository;
+        this.ventaRepository = ventaRepository;
+        this.publicacionRepository = publicacionRepository;
     }
 
-    public void registrarQuejaVenta(QuejaVenta queja) throws Exception {
-
-        if (queja == null || queja.getVenta() == null || queja.getEmisor() == null) {
-            throw new IllegalArgumentException("La queja, la venta asociada y el emisor son obligatorios.");
+    private void validateQueja(QuejaVenta queja) throws Exception {
+        if (queja.getId_venta() <= 0 || queja.getId_emisor() <= 0) {
+            throw new IllegalArgumentException("Los IDs de venta y emisor no son válidos.");
         }
-        if (queja.getDescripcionQueja() == null || queja.getDescripcionQueja().trim().isEmpty()) {
-            throw new IllegalArgumentException("La descripción de la queja es obligatoria.");
-        }
-        if (queja.getTipoProblema() == null || queja.getTipoProblema().trim().isEmpty()) {
-            throw new IllegalArgumentException("Debe especificarse el tipo de problema.");
+        if (queja.getDescripcion_queja() == null || queja.getDescripcion_queja().trim().isEmpty()) {
+            throw new IllegalArgumentException("La descripción de la queja no puede estar vacía.");
         }
 
-        Venta ventaExistente = repositoryVenta.getById(queja.getVenta().getId());
-        if (ventaExistente == null) {
-            throw new Exception("La venta reportada (ID: " + queja.getVenta().getId() + ") no existe.");
+        // Validar que el emisor sea el comprador o el vendedor
+        Venta venta = ventaRepository.findById(queja.getId_venta())
+                .orElseThrow(() -> new IllegalArgumentException("La venta con ID " + queja.getId_venta() + " no existe."));
+
+        Publicacion publicacion = publicacionRepository.findById(venta.getId_publicacion())
+                .orElseThrow(() -> new IllegalStateException("La publicación asociada a la venta no existe."));
+
+        if (queja.getId_emisor() != venta.getId_comprador() && queja.getId_emisor() != publicacion.getId_vendedor()) {
+            throw new IllegalArgumentException("Solo el comprador o el vendedor pueden registrar una queja sobre esta venta.");
         }
+    }
 
-        int idEmisor = queja.getEmisor().getId();
-        int idCompradorVenta = ventaExistente.getComprador().getId();
-
-        int idVendedorVenta = ventaExistente.getPublicacion().getId_vendedor();
-
-        if (idEmisor != idCompradorVenta && idEmisor != idVendedorVenta) {
-            throw new Exception("El usuario emisor debe ser el Comprador o el Vendedor involucrado en la venta.");
+    public QuejaVenta save(QuejaVenta queja) throws Exception {
+        validateQueja(queja);
+        if (queja.getEstado_queja() == null) {
+            queja.setEstado_queja("ABIERTA");
         }
-
-        queja.setFechaEmision(LocalDateTime.now());
-        queja.setEstadoQueja("PENDIENTE");
-
         try {
-            repositoryQuejaVenta.save(queja);
+            return quejaRepository.save(queja);
         } catch (SQLException e) {
-            throw new Exception("Error en la base de datos al registrar la queja de venta: " + e.getMessage(), e);
+            throw new Exception("Error al guardar la queja de venta: " + e.getMessage(), e);
         }
     }
 
-    public void actualizarEstadoQueja(int quejaId, String nuevoEstado, int adminId) throws Exception {
-        if (quejaId <= 0 || nuevoEstado == null || nuevoEstado.trim().isEmpty()) {
-            throw new IllegalArgumentException("ID de queja y estado son obligatorios.");
+    public void update(QuejaVenta queja) throws Exception {
+        if (queja.getId() <= 0) {
+            throw new IllegalArgumentException("El ID de la queja no es válido.");
         }
-
-        Usuario admin = repositoryUsuario.getById(adminId);
-        if (!(admin instanceof Administrador)) {
-            throw new Exception("Permiso denegado. Solo un administrador puede gestionar el estado de las quejas.");
-        }
-
-        QuejaVenta queja = repositoryQuejaVenta.getById(quejaId);
-        if (queja == null) {
-            throw new Exception("Queja de venta no encontrada.");
-        }
-
-        queja.setEstadoQueja(nuevoEstado);
-
-        try {
-            repositoryQuejaVenta.update(queja);
-        } catch (SQLException e) {
-            throw new Exception("Error en la base de datos al actualizar el estado de la queja: " + e.getMessage(), e);
-        }
+        // No se valida de nuevo quién es el emisor, solo se actualiza el estado/motivo.
+        quejaRepository.update(queja);
     }
 
-    public List<QuejaVenta> obtenerTodasLasQuejas(int adminId) throws Exception {
-        Usuario admin = repositoryUsuario.getById(adminId);
-        if (!(admin instanceof Administrador)) {
-            throw new Exception("Permiso denegado. Solo un administrador puede acceder a todas las quejas.");
-        }
-
-        try {
-            return repositoryQuejaVenta.getAll();
-        } catch (SQLException e) {
-            throw new Exception("Error en la base de datos al obtener todas las quejas: " + e.getMessage(), e);
-        }
+    public void deleteById(int id) throws Exception {
+        if (id <= 0) throw new IllegalArgumentException("El ID no es válido.");
+        quejaRepository.deleteById(id);
     }
 
-    public QuejaVenta getQuejaById(int id) throws SQLException {
-        if (id <= 0) {
-            throw new IllegalArgumentException("ID de queja no válido.");
-        }
-        return repositoryQuejaVenta.getById(id);
+    public Optional<QuejaVenta> findById(int id) throws Exception {
+        if (id <= 0) throw new IllegalArgumentException("El ID no es válido.");
+        return quejaRepository.findById(id);
+    }
+
+    public List<QuejaVenta> findAll() throws Exception {
+        return quejaRepository.findAll();
     }
 }

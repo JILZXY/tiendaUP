@@ -3,31 +3,28 @@ package org.example.models;
 import java.time.LocalDateTime;
 
 public class Notificacion {
-
     private int id;
-    private Usuario usuario;
+    private int id_usuario;
     private String mensaje;
-    private LocalDateTime fechaEnvio;
+    private LocalDateTime fecha_envio;
     private boolean leida;
     private String tipo;
 
-    public Notificacion(int id, Usuario usuario, String mensaje, LocalDateTime fechaEnvio, boolean leida, String tipo) {
+    // Constructor vacío
+    public Notificacion() {
+    }
+
+    // Constructor completo
+    public Notificacion(int id, int id_usuario, String mensaje, LocalDateTime fecha_envio, boolean leida, String tipo) {
         this.id = id;
-        this.usuario = usuario;
+        this.id_usuario = id_usuario;
         this.mensaje = mensaje;
-        this.fechaEnvio = fechaEnvio;
+        this.fecha_envio = fecha_envio;
         this.leida = leida;
         this.tipo = tipo;
     }
 
-    public Notificacion(Usuario usuario, String mensaje, String tipo) {
-        this.usuario = usuario;
-        this.mensaje = mensaje;
-        this.fechaEnvio = LocalDateTime.now();
-        this.leida = false;
-        this.tipo = tipo;
-    }
-
+    // Getters y Setters
     public int getId() {
         return id;
     }
@@ -36,12 +33,12 @@ public class Notificacion {
         this.id = id;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
+    public int getId_usuario() {
+        return id_usuario;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public void setId_usuario(int id_usuario) {
+        this.id_usuario = id_usuario;
     }
 
     public String getMensaje() {
@@ -52,12 +49,12 @@ public class Notificacion {
         this.mensaje = mensaje;
     }
 
-    public LocalDateTime getFechaEnvio() {
-        return fechaEnvio;
+    public LocalDateTime getFecha_envio() {
+        return fecha_envio;
     }
 
-    public void setFechaEnvio(LocalDateTime fechaEnvio) {
-        this.fechaEnvio = fechaEnvio;
+    public void setFecha_envio(LocalDateTime fecha_envio) {
+        this.fecha_envio = fecha_envio;
     }
 
     public boolean isLeida() {
@@ -74,17 +71,5 @@ public class Notificacion {
 
     public void setTipo(String tipo) {
         this.tipo = tipo;
-    }
-
-    @Override
-    public String toString() {
-        return "Notificacion{" +
-                "id=" + id +
-                ", idUsuario=" + usuario.getId() +
-                ", mensaje='" + mensaje + '\'' +
-                ", fechaEnvio=" + fechaEnvio +
-                ", leida=" + leida +
-                ", tipo='" + tipo + '\'' +
-                '}';
     }
 }
